@@ -90,3 +90,16 @@ dialog::backdrop { background: rgba(12,32,29,.55); }
 
 .scanner-credit { flex: none; background: #fff; color: #84978f; text-align: center; padding: 5px 12px 7px; font-size: .65rem; line-height: 1.4; }
 .scanner-credit strong { color: #58776a; font-weight: 600; }
+
+/* Keep scanner controls and credit above mobile navigation, including wrapped controls. */
+.app-shell-scan .shell-body { min-height: 0; }
+.app-shell-scan .scan-content { min-height: 0; }
+.scanner-layout > div:first-child, .scanner-layout > div:last-of-type { flex-shrink: 0; }
+@media (max-width: 760px) {
+  .app-shell-scan { height: 100dvh; min-height: 0; padding: 0; display: flex; flex-direction: column; }
+  .app-shell-scan .shell-body { flex: 1 1 0; display: flex; flex-direction: column; min-height: 0; }
+  .app-shell-scan .topbar { flex: none; }
+  .app-shell-scan .scan-content { flex: 1 1 0; width: 100%; overflow: auto; }
+  .app-shell-scan .scanner-layout { height: 100%; min-height: 300px; }
+  .app-shell-scan .mobile-nav { position: static; flex: none; }
+}
