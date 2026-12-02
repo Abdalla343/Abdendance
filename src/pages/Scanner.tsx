@@ -1,35 +1,3 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ManualEntry } from "../components/ManualEntry";
-import { ResultPanel, type Shown } from "../components/ResultPanel";
-import { useAuth } from "../auth";
-import { useI18n } from "../i18n";
-import { beep } from "../lib/feedback";
-import { lookupWorker, newOperationId, submitScan, type Direction, type IdType, type ScanMethod, type ScanView } from "../lib/scanApi";
-import { GUIDE, useScanLoop, type ScanGuide } from "../lib/useScanLoop";
-import { AdjustableScanGuide } from "../components/AdjustableScanGuide";
-import { useCamera } from "../lib/useCamera";
-import model from "../ocr/arabicDigitModel.json";
-import type { DigitModel } from "../ocr/arabicDigits";
-import { OcrEngine } from "../ocr/engine";
-import type { Candidate } from "../ocr/parse";
-import { FrameReader, type CardType } from "../ocr/reader";
-
-type Phase = { k: "scanning" } | { k: "busy"; shown: Shown } | { k: "result"; shown: Shown } | { k: "manual"; value: string; notFound: boolean; review?: boolean };
-const COOLDOWN_MS = 8000;
-const read = <T,>(key: string, fallback: T): T => { try { return (JSON.parse(localStorage.getItem(key) ?? "null") as T) ?? fallback; } catch { return fallback; } };
-
-export default function Scanner() {
-  const { t } = useI18n(); const { user } = useAuth();
-  const [mode, setMode] = useState<Direction>(() => read("att.mode", "IN"));      // stays until the officer changes it
-  const [sound, setSound] = useState<boolean>(() => read("att.sound", true));
-  const [gate, setGate] = useState<string>(() => read("att.gate", user?.username ?? ""));
-  const [phase, setPhase] = useState<Phase>({ k: "scanning" });
-  const [readerState, setReaderState] = useState<"loading" | "ready" | "failed">("loading");
-  const readers = useRef<Record<CardType, FrameReader> | null>(null);
-  const [cardType, setCardType] = useState<CardType>("national");
-  const view = useRef<HTMLDivElement>(null);
-  const [guide, setGuide] = useState<ScanGuide>(GUIDE);
-  const [editingGuide, setEditingGuide] = useState(false);
   const ignore = useRef(new Map<string, number>());
   const pending = useRef<{ opId: string; value: string; mode: Direction; idType: IdType; scanMethod: ScanMethod } | null>(null);
   const timer = useRef<number>(0);
@@ -158,9 +126,3 @@ export default function Scanner() {
         <button type="button" className="btn !min-h-12" aria-pressed={sound} onClick={() => setSound(!sound)}>{sound ? t("soundOn") : t("soundOff")}</button>
         <input className="field !min-h-12 !w-28" aria-label={gate} disabled={true} placeholder={gate} value={gate} maxLength={32} onChange={(e) => setGate(e.target.value)} />
       </div>
-                {!flush && <footer className="app-footer">Designed &amp; Developed by <strong>Abdalla Ahmed</strong></footer>}
-
-    </div>
-
-  );
-}
