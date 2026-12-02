@@ -159,5 +159,7 @@ export default function Scanner() {
         <input className="field !min-h-12 !w-28" aria-label={gate} disabled={true} placeholder={gate} value={gate} maxLength={32} onChange={(e) => setGate(e.target.value)} />
       </div>
     </div>
+          {!flush && <footer className="app-footer">Designed &amp; Developed by <strong>Abdalla Ahmed</strong></footer>}
+
   );
 }
