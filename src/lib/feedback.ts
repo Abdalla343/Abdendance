@@ -15,6 +15,9 @@ let ctx: AudioContext | null = null;
 // }
 const sounds = {
   ok: new Audio("/sounds/success.mp3"),
+  bad: new Audio("/sounds/TER.mp3"),
+  warn: new Audio("/sounds/WARN.mp3"),
+  
 };
 
 export function beep(kind: "ok" | "bad" | "warn", on: boolean) {
