@@ -29,9 +29,7 @@ export function beep(kind: "ok" | "bad" | "warn", on: boolean) {
 
   if (!on) return;
 
-  if (kind === "ok") {
-    const audio = sounds.ok;
-    audio.currentTime = 0;
-    audio.play().catch(() => {});
-  }
+  const audio = sounds[kind];
+  audio.currentTime = 0;
+  audio.play().catch(() => {});
 }
