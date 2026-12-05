@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import type { Lang } from "./lib/format";
 
 export const en = {
+  NO_CHECK_IN:"NO_CHECK_IN",
   showMore: "Show more",
   operationScan: "Operation Scan",
   scanScanner: "Scanner",
@@ -96,6 +97,7 @@ export const en = {
 export type Key = keyof typeof en;
 
 export const ar: Record<Key, string> = {
+  NO_CHECK_IN:"لم يتم تسجيل الدخول",
   showMore: "عرض المزيد",
   operationScan: "طريقة تسجيل العملية",
   scanScanner: "الماسح",
