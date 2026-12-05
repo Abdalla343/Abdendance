@@ -25,7 +25,14 @@ export function ResultPanel({ shown, onNext, onRetry }: { shown: Shown; onNext: 
       </div>
     );
 
-  const { view, value } = shown, w = view.worker, big = { APPROVED: t("rApproved"), NOT_APPROVED: t("rBlocked"), NOT_FOUND: t("rNotFound"), ALREADY_REGISTERED: t("rAlready") }[view.outcome];
+  const { view, value } = shown, w = view.worker, big = view.outcome === "NOT_APPROVED" && view.rejectionReason === "NO_CHECK_IN"
+    ? "NO CHECK-IN"
+    : {
+        APPROVED: t("rApproved"),
+        NOT_APPROVED: t("rBlocked"),
+        NOT_FOUND: t("rNotFound"),
+        ALREADY_REGISTERED: t("rAlready")
+      }[view.outcome];
   const prev = view.previous?.replace(/^IN/, t("dirIn")).replace(/^OUT/, t("dirOut")) ?? "";
   const line = view.outcome === "APPROVED" ? t(view.direction === "IN" ? "entryAt" : "exitAt", { time: view.time })
     : view.outcome === "NOT_APPROVED" ? t(view.rejectionReason === "NO_CHECK_IN" ? "noCheckIn" : "blockedMsg") : view.outcome === "NOT_FOUND" ? t("notFoundMsg") : t("alreadyMsg", { prev });
