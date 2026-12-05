@@ -13,17 +13,25 @@ let ctx: AudioContext | null = null;
 //     o.connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.5);
 //   } catch { /* audio not available */ }
 // }
+
+
+
+
+
 const sounds = {
   ok: new Audio("/sounds/success.mp3"),
   bad: new Audio("/sounds/TER.mp3"),
   warn: new Audio("/sounds/WARN.mp3"),
-  
+  noCheckIn: new Audio("/sounds/WARN.mp3"),
 };
 
-export function beep(kind: "ok" | "bad" | "warn", on: boolean) {
+export function beep(
+  kind: "ok" | "bad" | "warn" | "noCheckIn",
+  on: boolean
+) {
   navigator.vibrate?.(
     kind === "ok" ? 80 :
-    kind === "warn" ? [60, 60, 60] :
+    kind === "warn" || kind === "noCheckIn" ? [60, 60, 60] :
     [200, 80, 200]
   );
 
@@ -33,3 +41,23 @@ export function beep(kind: "ok" | "bad" | "warn", on: boolean) {
   audio.currentTime = 0;
   audio.play().catch(() => {});
 }
+// const sounds = {
+//   ok: new Audio("/sounds/success.mp3"),
+//   bad: new Audio("/sounds/TER.mp3"),
+//   warn: new Audio("/sounds/WARN.mp3"),
+  
+// };
+
+// export function beep(kind: "ok" | "bad" | "warn", on: boolean) {
+//   navigator.vibrate?.(
+//     kind === "ok" ? 80 :
+//     kind === "warn" ? [60, 60, 60] :
+//     [200, 80, 200]
+//   );
+
+//   if (!on) return;
+
+//   const audio = sounds[kind];
+//   audio.currentTime = 0;
+//   audio.play().catch(() => {});
+// }
