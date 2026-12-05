@@ -3,7 +3,7 @@ import { ManualEntry } from "../components/ManualEntry";
 import { ResultPanel, type Shown } from "../components/ResultPanel";
 import { useAuth } from "../auth";
 import { useI18n } from "../i18n";
-import { beep } from "../lib/feedback";
+import { beep } from "../lib/feedback"
 import { lookupWorker, newOperationId, submitScan, type Direction, type IdType, type ScanMethod, type ScanView } from "../lib/scanApi";
 import { GUIDE, useScanLoop, type ScanGuide } from "../lib/useScanLoop";
 import { AdjustableScanGuide } from "../components/AdjustableScanGuide";
@@ -60,7 +60,13 @@ export default function Scanner() {
   const finish = useCallback((viewData: ScanView, value: string) => {
     ignore.current.set(value, Date.now() + COOLDOWN_MS);
     if (viewData.worker) { ignore.current.set(viewData.worker.nationalId, Date.now() + COOLDOWN_MS); if (viewData.worker.workerId) ignore.current.set(viewData.worker.workerId.toUpperCase(), Date.now() + COOLDOWN_MS); }
-    beep(viewData.outcome === "APPROVED" && !viewData.warning ? "ok" : viewData.outcome === "ALREADY_REGISTERED" ? "warn" : "bad", sound);
+   beep(
+  viewData.outcome === "APPROVED" && !viewData.warning ? "ok" :
+  viewData.outcome === "ALREADY_REGISTERED" ? "warn" :
+  viewData.outcome === "NOT_APPROVED" && viewData.rejectionReason === "NO_CHECK_IN" ? "noCheckIn" :
+  "bad",
+  sound
+);
     changePhase({ k: "result", shown: { kind: "result", view: viewData, value } });
     window.clearTimeout(timer.current); timer.current = window.setTimeout(back, viewData.outcome === "APPROVED" ? 3000 : 6000);
   }, [back, changePhase, sound]);
