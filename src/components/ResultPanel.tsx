@@ -30,7 +30,9 @@ export function ResultPanel({ shown, onNext, onRetry }: { shown: Shown; onNext: 
   const line = view.outcome === "APPROVED" ? t(view.direction === "IN" ? "entryAt" : "exitAt", { time: view.time })
     : view.outcome === "NOT_APPROVED" ? t(view.rejectionReason === "NO_CHECK_IN" ? "noCheckIn" : "blockedMsg") : view.outcome === "NOT_FOUND" ? t("notFoundMsg") : t("alreadyMsg", { prev });
   return (
-    <div role="alert" onClick={onNext} className={`absolute inset-0 z-10 flex cursor-pointer flex-col items-center justify-center gap-3 p-6 text-center ${SKIN[view.outcome]}`}>
+    <div role="alert" onClick={onNext} className={`absolute inset-0 z-10 flex cursor-pointer flex-col items-center justify-center gap-3 p-6 text-center ${view.outcome === "NOT_APPROVED" && view.rejectionReason === "NO_CHECK_IN"
+  ? "bg-warn text-white"
+  : SKIN[view.outcome]}`}>
       <p className="m-0 text-[clamp(2.25rem,11vw,4.5rem)] font-bold leading-none">{big}</p>
       {w && <p className="m-0 text-3xl font-semibold">{w.name}</p>}
       {w && <p className="m-0 text-xl opacity-90">{w.company}{w.jobTitle ? `, ${w.jobTitle}` : ""}</p>}
